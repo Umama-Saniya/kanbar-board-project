@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Realtime Task Board</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Realtime Task Board</h1>
+        <p class="subtitle">Collaborative task management — changes sync instantly across all users</p>
+        <div class="connection-status" id="connectionStatus">
+            <span class="status-dot"></span>
+            <span class="status-text">Connecting...</span>
+        </div>
+    </header>
+ 
+    <main>
+        <!-- Add Task Form -->
+        <section class="add-task-section">
+            <h2>Add New Task</h2>
+            <form id="addTaskForm">
+                <div class="form-row">
+                    <input 
+                        type="text" 
+                        id="taskTitle" 
+                        placeholder="Task title..." 
+                        required
+                        maxlength="100"
+                    >
+                    <select id="taskPriority">
+                        <option value="1">Priority 1 (Highest)</option>
+                        <option value="2">Priority 2</option>
+                        <option value="3" selected>Priority 3</option>
+                        <option value="4">Priority 4</option>
+                        <option value="5">Priority 5 (Lowest)</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <input 
+                        type="text" 
+                        id="taskDescription" 
+                        placeholder="Description (optional)..."
+                        maxlength="500"
+                    >
+                    <input 
+                        type="text" 
+                        id="taskAssignee" 
+                        placeholder="Assign to..."
+                        maxlength="50"
+                    >
+                </div>
+                <button type="submit" id="addTaskBtn">Add Task</button>
+            </form>
+        </section>
+ 
+        <!-- Task Board Columns -->
+        <section class="board">
+            <div class="column" id="todo-column">
+                <div class="column-header">
+                    <h2>To Do</h2>
+                    <span class="task-count" id="todo-count">0</span>
+                </div>
+                <div class="task-list" id="todo-tasks"></div>
+            </div>
+ 
+            <div class="column" id="inprogress-column">
+                <div class="column-header">
+                    <h2>In Progress</h2>
+                    <span class="task-count" id="inprogress-count">0</span>
+                </div>
+                <div class="task-list" id="inprogress-tasks"></div>
+            </div>
+ 
+            <div class="column" id="done-column">
+                <div class="column-header">
+                    <h2>Done</h2>
+                    <span class="task-count" id="done-count">0</span>
+                </div>
+                <div class="task-list" id="done-tasks"></div>
+            </div>
+        </section>
+ 
+        <!-- Activity Feed -->
+        <section class="activity-feed">
+            <h2>Live Activity Feed</h2>
+            <div id="activityLog"></div>
+        </section>
+    </main>
+ 
+    <!-- Supabase JS SDK from CDN -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <!-- Our app code -->
+    <script src="js/app.js"></script>
+</body>
+</html>
